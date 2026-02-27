@@ -1,0 +1,28 @@
+from tkinter import *
+window=Tk()
+window.title("Login App")
+window.geometry("400x400")
+f=Frame(master=window,height=200,width=300,bg="skyblue")
+lb1=Label(master=f,text="Full Name",bg="skyblue",fg="white",width=12)
+lb2=Label(master=f,text="Email",bg="skyblue",fg="white",width=12)
+lb3=Label(master=f,text="Password",bg="skyblue",fg="white",width=12)
+e1=Entry(master=f)
+e2=Entry(master=f)
+e3=Entry(master=f,show="*")
+def create_account():
+    name=e1.get()
+    greet="Hello "+name+"!\n Your account has been created successfully."
+    txtbox.insert(END,greet)
+
+btn=Button(master=f,text="Create Account",bg="white",fg="black",width=12,command=create_account)
+txtbox=Text(master=window,height=150,width=200,bg="white",fg="black")
+f.place(x=20,y=0)
+lb1.place(x=20,y=20)
+lb2.place(x=20,y=60)
+lb3.place(x=20,y=100)
+e1.place(x=150,y=20)
+e2.place(x=150,y=60)
+e3.place(x=150,y=100)
+btn.place(x=150,y=140)
+txtbox.place(x=20,y=200)
+window.mainloop()
